@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payroll Display</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>PAYROLL DETAILS</h2>
+        <div id="output"></div>
+        <button onclick="goBack()">BACK</button>
+    </div>
+
+<script>
+function goBack() {
+    window.location.href = "main.html";
+}
+
+window.onload = function() {
+    const data = JSON.parse(localStorage.getItem("payrollData"));
+    if (!data) return;
+
+    const grossPay = data.rate * data.days;
+    const tax = grossPay * 0.10; // Example 10% tax
+    const netPay = grossPay - tax;
+
+    document.getElementById("output").innerHTML = `
+        <p><b>ID NUMBER:</b> ${data.idNumber}</p>
+        <p><b>NAME:</b> ${data.firstName} ${data.middleName} ${data.lastName}</p>
+        <p><b>POSITION:</b> ${data.position}</p>
+        <p><b>RATE:</b> ₱${data.rate}</p>
+        <p><b>WORK DAYS:</b> ${data.days}</p>
+        <hr>
+        <p><b>GROSS PAY:</b> ₱${grossPay.toFixed(2)}</p>
+        <p><b>TAX (10%):</b> ₱${tax.toFixed(2)}</p>
+        <p><b>NET PAY:</b> ₱${netPay.toFixed(2)}</p>
+    `;
+};
+</script>
+</body>
+</html>
